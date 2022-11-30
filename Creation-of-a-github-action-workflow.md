@@ -55,6 +55,7 @@ HOST: 193.84.27.193
 PORT: 22
 USERNAME: [server username]
 KEY: [server user private key]
+NAME: [the name for the job]
 Test by creating new release
 ```
 
