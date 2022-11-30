@@ -1,21 +1,15 @@
-Files: 
-https://github.com/OS2Forms/os2forms8/actions/workflows/deploy-release-to-test.yml
-
 Setup: 
 
 1. Github action is located here: https://github.com/OS2Forms/os2forms8/actions/workflows/deploy-release-to-test.yml
 the script that it is executing is attached to this task: 
 
-How to create Github action:
-1. Go to Actions - https://github.com/OS2Forms/os2forms8/actions
-2. Depending on if you already have an action or creating a new one, you will get a different screen:
-> If there are previous actions, click on Click on New workflow
-INDSÆT BILLEDE
+* How to create Github action:
+* Go to Actions - https://github.com/OS2Forms/os2forms8/actions
+* Depending on if you already have an action or creating a new one, you will get a different screen:
+* If there are previous actions, click on Click on New workflow 
+* Click Set up a workflow yourself:
+* Add the content of your workflow, for example like this:
 
-> Click Set up a workflow yourself:
-INDSÆT BILLEDE
-
-3. Add the content of your workflow, for example like this:
 name: Deploy release to test.os2forms.dk
 ```
 on:
