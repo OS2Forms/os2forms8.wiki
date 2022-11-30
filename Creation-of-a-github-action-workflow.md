@@ -35,8 +35,7 @@ jobs:
         port: ${{ secrets.PORT }}
         script: |
           whoami
-          sh /var/www/test.os2forms.dk/private/os2forms_init/rebuild_installation.sh
-`
+          sh /var/www/test.os2forms.dk/private/os2forms_init/rebuild_installation.sh`
 
 This workflow will react to a new release being published and execute the scripts after it.
 Executed script which is located on the server is /var/www/test.os2forms.dk/private/os2forms_init/rebuild_installation.sh:
