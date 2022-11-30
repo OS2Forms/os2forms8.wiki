@@ -35,7 +35,7 @@ jobs:
 
 This workflow will react to a new release being published and execute the scripts after it.
 
-Executed the script which is located on the server in [doc root]/private/os2forms_init/rebuild_installation.sh:
+The script executed is located on the server in [doc root]/private/os2forms_init/rebuild_installation.sh:
 ```
 #! /bin/bash
 cd /var/www/test.os2forms.dk
