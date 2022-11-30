@@ -46,32 +46,25 @@ composer install
 drush cr
 ```
 
-In order to make the ssh connection work, we need to add credentials/secrets to github (on available if you have admin rights):
-https://github.com/OS2Forms/os2forms8/settings/secrets/actions
+## How to setup the connection 
+* In order to make the ssh connection work, we need to add credentials/secrets to github (only available if you have admin rights):
+* https://github.com/OS2Forms/os2forms8/settings/secrets/actions
+* Create each of the following key pairs. 
+```
 HOST: 193.84.27.193
 PORT: 22
 USERNAME: [server username]
 KEY: [server user private key]
 Test by creating new release
-
-
-
-2. Nothing extra needs to be done for test.os2forms.dk, but here is the steps what were necessary:
-2.1 Create and setup github workflow (that needs to be done in the main branch - in our case master)
-2.2 Add rebuild_installation.sh script to the server
-2.3 Test rebuild_installation.sh and and make sure that it is working
-
-
-
-Script will be triggered every time a new release has been created. The execution details can be seen here: https://github.com/OS2Forms/os2forms8/actions/workflows/deploy-release-to-test.yml
-
-Script: rebuild_installation.sh
 ```
-#! /bin/bash
-cd /var/www/test.os2forms.dk
-drush sql-dump | gzip > /var/www/test.os2forms.dk/private/os2forms_init/db_dumps/test.os2forms.dk_latest.sql.gz
-git pull
-rm composer.lock
-composer install
-drush cr
-```
+
+## How to setup the server 
+* Create the user for the github action
+* Create the keys for the user
+* Make sure SSH is accessible
+* Login with the user at least once to make sure there is no prompt
+* Add rebuild_installation.sh script to the server
+* Test rebuild_installation.sh and and make sure that it is working
+
+The script will be triggered every time a new release has been created. The execution details can be seen here: https://github.com/OS2Forms/os2forms8/actions/workflows/deploy-release-to-test.yml
+
