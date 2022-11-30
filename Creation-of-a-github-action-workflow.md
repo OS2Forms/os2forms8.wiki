@@ -69,6 +69,10 @@ NAME: [the name for the job]
 ```
 Test by creating new release
 
-Debugging
+## Debugging
+For debugging go the the script that was executet. You can se each "run". 
+* https://github.com/OS2Forms/os2forms8/actions/workflows/deploy-release-to-test.yml
+* Click on the one you want to debug. Example: https://github.com/OS2Forms/os2forms8/actions/runs/3564610566
+* Click on the green build button. And drill down into each tasks output. 
 
 
