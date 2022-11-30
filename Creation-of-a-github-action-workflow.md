@@ -46,6 +46,16 @@ composer install
 drush cr
 ```
 
+## How to setup the server 
+* Create the user for the github action
+* Create the keys for the user
+* Make sure SSH is accessible
+* Login with the user at least once to make sure there is no prompt
+* Add rebuild_installation.sh script to the server
+* Test rebuild_installation.sh and and make sure that it is working
+
+The script will be triggered every time a new release has been created. The execution details can be seen here: https://github.com/OS2Forms/os2forms8/actions/workflows/deploy-release-to-test.yml
+
 ## How to setup the connection 
 * In order to make the ssh connection work, we need to add credentials/secrets to github (only available if you have admin rights):
 * https://github.com/OS2Forms/os2forms8/settings/secrets/actions
@@ -58,14 +68,4 @@ KEY: [server user private key]
 NAME: [the name for the job]
 Test by creating new release
 ```
-
-## How to setup the server 
-* Create the user for the github action
-* Create the keys for the user
-* Make sure SSH is accessible
-* Login with the user at least once to make sure there is no prompt
-* Add rebuild_installation.sh script to the server
-* Test rebuild_installation.sh and and make sure that it is working
-
-The script will be triggered every time a new release has been created. The execution details can be seen here: https://github.com/OS2Forms/os2forms8/actions/workflows/deploy-release-to-test.yml
 
