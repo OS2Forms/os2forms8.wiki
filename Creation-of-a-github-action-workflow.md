@@ -66,6 +66,9 @@ PORT: 22
 USERNAME: [server username]
 KEY: [server user private key]
 NAME: [the name for the job]
-Test by creating new release
 ```
+Test by creating new release
+
+Debugging
+
 
