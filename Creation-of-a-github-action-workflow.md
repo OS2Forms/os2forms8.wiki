@@ -17,25 +17,26 @@ INDSÆT BILLEDE
 
 3. Add the content of your workflow, for example like this:
 name: Deploy release to test.os2forms.dk
-`on:`
-  `release:`
-    `types: [published]`
-`jobs:`
+`on:
+  release:
+    types: [published]
+jobs:
 
-  `build:`
-    `name: Build`
-    `runs-on: ubuntu-latest`
-    `steps:`
-    `- name: executing remote ssh commands using password`
-      `uses: appleboy/ssh-action@master`
-      `with:`
-        `host: ${{ secrets.HOST }}`
-        `username: ${{ secrets.USERNAME }}`
-        `key: ${{ secrets.KEY }}`
-        `port: ${{ secrets.PORT }}`
-        `script: |`
-          `whoami`
-          `sh /var/www/test.os2forms.dk/private/os2forms_init/rebuild_installation.sh`
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+    - name: executing remote ssh commands using password
+      uses: appleboy/ssh-action@master
+      with:
+        host: ${{ secrets.HOST }}
+        username: ${{ secrets.USERNAME }}
+        key: ${{ secrets.KEY }}
+        port: ${{ secrets.PORT }}
+        script: |
+          whoami
+          sh /var/www/test.os2forms.dk/private/os2forms_init/rebuild_installation.sh
+`
 
 This workflow will react to a new release being published and execute the scripts after it.
 Executed script which is located on the server is /var/www/test.os2forms.dk/private/os2forms_init/rebuild_installation.sh:
