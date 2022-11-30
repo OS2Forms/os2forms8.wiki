@@ -40,17 +40,17 @@ jobs:
 ```
 
 This workflow will react to a new release being published and execute the scripts after it.
-Executed script which is located on the server is /var/www/test.os2forms.dk/private/os2forms_init/rebuild_installation.sh:
+
+Executed the script which is located on the server in [doc root]/private/os2forms_init/rebuild_installation.sh:
+```
 #! /bin/bash
 cd /var/www/test.os2forms.dk
 drush sql-dump | gzip > /var/www/test.os2forms.dk/private/os2forms_init/db_dumps/test.os2forms.dk_latest.sql.gz
-drush sql-drop -y
-gunzip -c /var/www/test.os2forms.dk/private/os2forms_init/db_dumps/test.os2forms.dk_init.sql.gz | drush sqlc
 git pull
 rm composer.lock
 composer install
 drush cr
-drush sql-dump | gzip > /var/www/test.os2forms.dk/private/os2forms_init/db_dumps/test.os2forms.dk_init.sql.gz
+```
 
 In order to make the ssh connection work, we need to add credentials/secrets to github (on available if you have admin rights):
 https://github.com/OS2Forms/os2forms8/settings/secrets/actions
