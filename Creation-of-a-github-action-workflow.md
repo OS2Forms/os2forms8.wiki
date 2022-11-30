@@ -72,10 +72,12 @@ Test by creating new release
 Script will be triggered every time a new release has been created. The execution details can be seen here: https://github.com/OS2Forms/os2forms8/actions/workflows/deploy-release-to-test.yml
 
 Script: rebuild_installation.sh
-`#! /bin/bash
+```
+#! /bin/bash
 cd /var/www/test.os2forms.dk
 drush sql-dump | gzip > /var/www/test.os2forms.dk/private/os2forms_init/db_dumps/test.os2forms.dk_latest.sql.gz
 git pull
 rm composer.lock
 composer install
-drush cr`
+drush cr
+```
